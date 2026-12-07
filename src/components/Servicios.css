@@ -31,7 +31,7 @@
 
   background: var(--servicio-fondo);
 
-  scroll-margin-top: 112px;
+  scroll-margin-top: 30px;
 
   transition:
     background-color 450ms ease,
@@ -245,5 +245,18 @@
   .servicios-punto-pulso {
     animation: none;
     opacity: 0;
+  }
+}
+
+@media (min-width: 901px) {
+  .servicios {
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .servicios {
+    padding-bottom: 24px;
+    scroll-margin-top: 20px;
   }
 }

@@ -7,7 +7,7 @@
   padding: 112px 56px;
   background: var(--trabajos-fondo);
   color: var(--trabajos-texto);
-  scroll-margin-top: 112px;
+  scroll-margin-top: 40px;
   font-family:
     'Inter Variable',
     Inter,
@@ -379,6 +379,7 @@
 @media (max-width: 767px) {
   .trabajos {
     padding: 72px 20px;
+    scroll-margin-top: 24px;
   }
 
   .trabajos-contenedor {
@@ -443,5 +444,11 @@
 
   .trabajo-detalle {
     transform: none;
+  }
+
+  @media (max-width: 767px) {
+    .trabajos {
+      padding-top: 24px;
+    }
   }
 }

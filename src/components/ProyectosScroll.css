@@ -427,3 +427,13 @@
     will-change: auto;
   }
 }
+
+@media (max-width: 767px) {
+  .proyectos-scroll .proyecto-scroll-escena {
+    padding-bottom: 20px;
+  }
+
+  .proyectos-scroll .proyecto-scroll-escena + .proyecto-scroll-escena {
+    padding-top: 16px;
+  }
+}
