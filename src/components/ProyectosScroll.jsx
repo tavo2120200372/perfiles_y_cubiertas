@@ -80,7 +80,8 @@ function ProyectosScroll() {
   const seccionRef = useRef(null);
 
   useLayoutEffect(() => {
-    const contexto = gsap.context(() => {
+    const media = gsap.matchMedia();
+    media.add("(width > 900px)", () => {
       const escenas = gsap.utils.toArray(".proyecto-scroll-escena");
 
       escenas.forEach((escena) => {
@@ -180,8 +181,45 @@ function ProyectosScroll() {
           .to({}, { duration: 0.5 });
       });
     }, seccionRef);
-
-    return () => contexto.revert();
+    media.add("(max-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+      const escenas = gsap.utils.toArray(".proyecto-scroll-escena");
+      const movimientosX = [-52, 14, 48, -46, 12, 52];
+      const movimientosY = [-36, -48, -30, 32, 44, 36];
+      escenas.forEach((escena) => {
+        const imagen = escena.querySelector(".proyecto-scroll-imagen");
+        const piezas = escena.querySelectorAll(".proyecto-scroll-pieza");
+        const fichas = escena.querySelectorAll(".proyecto-scroll-ficha");
+        gsap.from(piezas, {
+          xPercent: (indice) => movimientosX[indice] * 0.6,
+          yPercent: (indice) => movimientosY[indice] * 0.6,
+          autoAlpha: 0,
+          duration: 0.72,
+          stagger: 0.04,
+          ease: "none",
+          scrollTrigger: {
+            trigger: imagen,
+            start: "top 95%",
+            end: "top 38%",
+            scrub: 0.4,
+          },
+        });
+        fichas.forEach((ficha) => {
+          gsap.from(ficha, {
+            y: 16,
+            autoAlpha: 0,
+            duration: 0.4,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ficha,
+              start: "top 95%",
+              toggleActions: "play none none none",
+              once: true,
+            },
+          });
+        });
+      });
+    }, seccionRef);
+    return () => media.revert();
   }, []);
 
   return (
@@ -203,7 +241,6 @@ function ProyectosScroll() {
               <span className="proyecto-scroll-etiqueta">
                 {proyecto.etiqueta}
               </span>
-              <span className="proyecto-scroll-numero">{proyecto.numero}</span>
               <h2>{proyecto.titulo}</h2>
               <p className="proyecto-scroll-meta">
                 {proyecto.ubicacion}

@@ -70,22 +70,12 @@
 
 .proyecto-scroll-etiqueta {
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: 28px;
   color: var(--texto-secundario);
   font-size: 11px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.38em;
-}
-
-.proyecto-scroll-numero {
-  display: block;
-  margin-bottom: 22px;
-  color: var(--acento);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.28em;
 }
 
 .proyecto-scroll-encabezado h2 {
@@ -252,11 +242,23 @@
   left: auto;
 }
 
+@media (min-width: 901px) {
+  .proyecto-scroll-escena:first-of-type .ficha-a {
+    top: 16%;
+  }
+}
+
 .ficha-b {
   top: auto;
   right: auto;
   bottom: 18%;
   left: 5%;
+}
+
+@media (width > 900px) {
+  .proyecto-scroll-escena:first-of-type .ficha-b {
+    bottom: 5%;
+  }
 }
 
 .ficha-c {
@@ -296,35 +298,48 @@
 }
 
 @media (max-width: 900px) {
+  .proyecto-scroll-escena {
+    height: auto;
+    min-height: 0;
+    padding: 104px 0 36px;
+    box-sizing: border-box;
+  }
+
   .proyecto-scroll-contenedor {
-    width: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: min(calc(100% - 40px), 720px);
+    height: auto;
   }
 
   .proyecto-scroll-encabezado {
-    top: 96px;
-    left: 18px;
-    width: calc(100% - 36px);
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .proyecto-scroll-encabezado::before {
+    display: none;
   }
 
   .proyecto-scroll-etiqueta {
-    margin-bottom: 14px;
-    font-size: 9px;
-  }
-
-  .proyecto-scroll-numero {
-    margin-bottom: 15px;
+    margin-bottom: 18px;
     font-size: 10px;
   }
 
   .proyecto-scroll-encabezado h2 {
-    max-width: 430px;
-    font-size: clamp(48px, 12vw, 72px);
-    line-height: 0.88;
+    max-width: 100%;
+    font-size: clamp(36px, 8vw, 60px);
+    line-height: 1;
+    overflow-wrap: anywhere;
   }
 
   .proyecto-scroll-meta {
     margin-top: 18px;
-    font-size: 9px;
+    font-size: 10px;
     white-space: normal;
     flex-wrap: wrap;
   }
@@ -336,102 +351,73 @@
   }
 
   .proyecto-scroll-visual {
-    top: 250px;
-    bottom: 24px;
-    width: calc(100% - 20px);
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
     height: auto;
     min-height: 0;
+    transform: none;
   }
 
   .proyecto-scroll-imagen {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
     border-radius: 22px;
   }
 
-  .proyecto-scroll-ficha {
-    width: min(210px, 48%);
-    min-height: 70px;
-    padding: 9px 10px;
-    border-radius: 16px;
+  .proyecto-scroll-visual .proyecto-scroll-ficha {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    min-height: 84px;
+    padding: 12px 14px;
+    gap: 14px;
+    border-radius: 18px;
   }
 
   .proyecto-scroll-miniatura {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
-    border-radius: 10px;
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+
+  .proyecto-scroll-ficha-contenido {
+    flex: 1;
+    overflow-wrap: anywhere;
   }
 
   .proyecto-scroll-ficha strong {
-    font-size: 10px;
+    font-size: 14px;
+    font-weight: 600;
   }
 
   .proyecto-scroll-ficha-contenido > span {
-    font-size: 9px;
-  }
-
-  .ficha-a {
-    top: 5%;
-    right: 3%;
-    bottom: auto;
-    left: auto;
-  }
-  
-  .ficha-b {
-    top: 55%;
-    left: 3%;
-    right: auto;
-    bottom: auto;
-  }
-  
-  .ficha-c {
-    top: 73%;
-    right: 3%;
-    bottom: auto;
-    left: auto;
-  }
-
-  .proyecto-scroll-punto--1 {
-    top: 25%;
-    left: 57%;
-  }
-
-  .proyecto-scroll-punto--2 {
-    top: 48%;
-    left: 29%;
-  }
-
-  .proyecto-scroll-punto--3 {
-    top: 60%;
-    right: 25%;
-  }
-
-  .proyecto-scroll-linea {
-    display: none;
+    display: block;
+    font-size: 12px;
+    line-height: 1.45;
   }
 }
 
-@media (max-width: 560px) {
-  .proyecto-scroll-encabezado {
-    top: 90px;
+@media (max-width: 360px) {
+  .proyecto-scroll-contenedor {
+    width: calc(100% - 32px);
   }
 
-  .proyecto-scroll-encabezado h2 {
-    max-width: 360px;
-    font-size: clamp(44px, 13vw, 62px);
+  .proyecto-scroll-visual .proyecto-scroll-ficha {
+    gap: 10px;
+    padding: 10px 12px;
   }
 
-  .proyecto-scroll-visual {
-    top: 235px;
-    bottom: 18px;
-    height: auto;
-  }
-
-  .proyecto-scroll-ficha {
-    width: min(190px, 52%);
-  }
-
-  .proyecto-scroll-ficha-contenido > span {
-    display: none;
+  .proyecto-scroll-miniatura {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
   }
 }
 
